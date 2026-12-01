@@ -22,6 +22,8 @@ const BGM_VOLUME_UNDER_NARRATION = 0.3;
 export const SAJU_V2_DURATION = MAIN_FRAMES + CARD_FRAMES - CROSSFADE_FRAMES;
 
 const LOGO_FROM_FRAME = 10 * SAJU_V2_FPS; // 10초부터 끝까지 오른쪽 위에 로고 표시
+// 로고 자리의 배경이 어두운 구간 (약 11.9초~16.0초, 남색 셔츠 인물의 카페 안쪽 장면)
+const LOGO_DARK_RANGES: [number, number][] = [[299, 399]];
 
 const fullscreen = { width: "100%", height: "100%", objectFit: "cover" as const };
 
@@ -51,7 +53,7 @@ export const SajuAdV2: React.FC = () => {
           </Sequence>
         </TransitionSeries.Sequence>
       </TransitionSeries>
-      <CornerLogo from={LOGO_FROM_FRAME} />
+      <CornerLogo from={LOGO_FROM_FRAME} darkRanges={LOGO_DARK_RANGES} />
     </AbsoluteFill>
   );
 };
