@@ -48,6 +48,12 @@ npx remotion render Shorts out/my.mp4 --props='{"headline":"새 제목","caption
 - SRT 파일 내보내기 (유튜브 등에 따로 올릴 때): `npm run srt` → `out/saju-ad.srt`
 - 자막 폰트는 `public/fonts/NotoSansKR-Bold.ttf`(SIL Open Font License)를 사용합니다.
 
+### 안내카드 내레이션
+
+- `public/audio/saju-card-narration.wav` — 영상에 들어가는 내레이션 (약 14초). 안내카드가 뜨고 0.4초 뒤 시작하며, 그동안 배경음악은 30%로 줄어듭니다.
+- `public/audio/saju-card-narration-raw.wav` — Higgsfield `seed_audio_1_5`로 생성한 원본 (16초). 위 파일은 이 원본의 문장 사이 쉼을 줄이고 속도를 5% 올린 것입니다.
+- 내레이션 없이 렌더링: `--props='{"orientation":"landscape","showNarration":false}'`
+
 엔딩 원본·시작 지점(`ENDINGS`)과 크로스페이드 길이는 `src/compositions/SajuAd/SajuAd.tsx` 위쪽의 상수에서 바꿀 수 있습니다.
 
 ## 폴더 구조
