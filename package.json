@@ -1,0 +1,24 @@
+{
+  "name": "go-woo-ri",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Remotion 기반 영상 편집 프로젝트",
+  "scripts": {
+    "dev": "remotion studio",
+    "render": "remotion render Main out/main.mp4",
+    "render:shorts": "remotion render Shorts out/shorts.mp4",
+    "still": "remotion still Main out/thumbnail.png --frame=30",
+    "typecheck": "tsc --noEmit",
+    "upgrade": "remotion upgrade"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.12",
+    "typescript": "5.9.3"
+  }
+}

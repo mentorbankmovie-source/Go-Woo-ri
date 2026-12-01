@@ -1,0 +1,33 @@
+import { Composition } from "remotion";
+import { Main, mainDefaultProps, MAIN_DURATION } from "./compositions/Main/Main";
+import { Shorts, shortsDefaultProps, SHORTS_DURATION } from "./compositions/Shorts/Shorts";
+
+export const FPS = 30;
+
+// 여기에 등록된 Composition이 Remotion Studio 왼쪽 목록에 표시됩니다.
+export const RemotionRoot: React.FC = () => {
+  return (
+    <>
+      {/* 가로형 (유튜브 등) 1920x1080 */}
+      <Composition
+        id="Main"
+        component={Main}
+        durationInFrames={MAIN_DURATION}
+        fps={FPS}
+        width={1920}
+        height={1080}
+        defaultProps={mainDefaultProps}
+      />
+      {/* 세로형 (쇼츠/릴스) 1080x1920 */}
+      <Composition
+        id="Shorts"
+        component={Shorts}
+        durationInFrames={SHORTS_DURATION}
+        fps={FPS}
+        width={1080}
+        height={1920}
+        defaultProps={shortsDefaultProps}
+      />
+    </>
+  );
+};
