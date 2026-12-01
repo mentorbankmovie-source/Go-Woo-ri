@@ -1,6 +1,7 @@
 import { AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, staticFile } from "remotion";
 import { TransitionSeries, linearTiming } from "@remotion/transitions";
 import { fade } from "@remotion/transitions/fade";
+import { CornerLogo } from "../../components/CornerLogo";
 
 // 사주천궁 광고 v2: 본편(20초, 대사를 새로 생성한 음성으로 교체) + 클로징 안내카드(15초, 내레이션)
 export const SAJU_V2_FPS = 25;
@@ -19,6 +20,8 @@ const NARRATION_DELAY = 10; // 안내카드가 뜨고 0.4초 뒤 내레이션 �
 const BGM_VOLUME_UNDER_NARRATION = 0.3;
 
 export const SAJU_V2_DURATION = MAIN_FRAMES + CARD_FRAMES - CROSSFADE_FRAMES;
+
+const LOGO_FROM_FRAME = 10 * SAJU_V2_FPS; // 10초부터 끝까지 오른쪽 위에 로고 표시
 
 const fullscreen = { width: "100%", height: "100%", objectFit: "cover" as const };
 
@@ -48,6 +51,7 @@ export const SajuAdV2: React.FC = () => {
           </Sequence>
         </TransitionSeries.Sequence>
       </TransitionSeries>
+      <CornerLogo from={LOGO_FROM_FRAME} />
     </AbsoluteFill>
   );
 };
