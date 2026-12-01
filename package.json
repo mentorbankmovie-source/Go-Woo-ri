@@ -9,10 +9,12 @@
     "render:shorts": "remotion render Shorts out/shorts.mp4",
     "still": "remotion still Main out/thumbnail.png --frame=30",
     "typecheck": "tsc --noEmit",
-    "upgrade": "remotion upgrade"
+    "upgrade": "remotion upgrade",
+    "srt": "node --experimental-strip-types scripts/export-srt.ts"
   },
   "dependencies": {
     "@remotion/cli": "4.0.548",
+    "@remotion/fonts": "4.0.548",
     "@remotion/transitions": "4.0.548",
     "react": "19.1.1",
     "react-dom": "19.1.1",

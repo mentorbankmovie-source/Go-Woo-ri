@@ -2,6 +2,8 @@ import { AbsoluteFill, OffthreadVideo, staticFile } from "remotion";
 import { TransitionSeries, linearTiming } from "@remotion/transitions";
 import { fade } from "@remotion/transitions/fade";
 import { FitWithBlur } from "../../components/FitWithBlur";
+import { Subtitles } from "../../components/Subtitles";
+import { sajuSubtitles } from "./subtitles";
 
 // 사주천궁 광고: 본편(가로 30초) + 엔딩(세로 영상 뒷부분 약 18초)
 export const SAJU_FPS = 24;
@@ -18,9 +20,10 @@ export const SAJU_DURATION = MAIN_FRAMES + ENDING_FRAMES - CROSSFADE_FRAMES;
 
 export type SajuAdProps = {
   orientation: "landscape" | "portrait";
+  showSubtitles?: boolean;
 };
 
-export const SajuAd: React.FC<SajuAdProps> = ({ orientation }) => {
+export const SajuAd: React.FC<SajuAdProps> = ({ orientation, showSubtitles = true }) => {
   const mainSrc = staticFile("videos/saju-main.mp4");
   const endingSrc = staticFile("videos/saju-ending-source.mp4");
   const fullscreen = { width: "100%", height: "100%", objectFit: "cover" as const };
@@ -34,6 +37,14 @@ export const SajuAd: React.FC<SajuAdProps> = ({ orientation }) => {
           ) : (
             <FitWithBlur src={mainSrc} />
           )}
+          {showSubtitles ? (
+            orientation === "landscape" ? (
+              <Subtitles cues={sajuSubtitles} fontSize={54} bottom={80} />
+            ) : (
+              // 세로형: 가운데 영상(높이 약 607px) 바로 아래에 표시
+              <Subtitles cues={sajuSubtitles} fontSize={58} bottom={440} />
+            )
+          ) : null}
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition presentation={fade()} timing={linearTiming({ durationInFrames: CROSSFADE_FRAMES })} />
         <TransitionSeries.Sequence durationInFrames={ENDING_FRAMES}>

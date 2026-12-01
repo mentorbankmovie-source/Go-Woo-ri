@@ -39,6 +39,13 @@ npx remotion render Shorts out/my.mp4 --props='{"headline":"새 제목","caption
 - `saju-main.mp4` — 본편 광고 (1280×720)
 - `saju-ending-source.mp4` — 엔딩이 들어 있는 세로 영상 (720×1280). 26.96초부터 끝까지만 사용합니다.
 
+### 자막
+
+- 대사 자막은 `src/compositions/SajuAd/subtitles.ts`에서 문구와 시간(초)을 고칩니다.
+- 자막 없이 렌더링: `npx remotion render SajuAd out/saju-ad-nosub.mp4 --props='{"orientation":"landscape","showSubtitles":false}'`
+- SRT 파일 내보내기 (유튜브 등에 따로 올릴 때): `npm run srt` → `out/saju-ad.srt`
+- 자막 폰트는 `public/fonts/NotoSansKR-Bold.ttf`(SIL Open Font License)를 사용합니다.
+
 엔딩 시작 지점과 크로스페이드 길이는 `src/compositions/SajuAd/SajuAd.tsx` 위쪽의 상수에서 바꿀 수 있습니다.
 
 ## 폴더 구조
