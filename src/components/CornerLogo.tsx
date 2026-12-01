@@ -9,30 +9,27 @@ type Props = {
   margin?: number;
 };
 
-// 화면 오른쪽 위에 사주천궁 로고를 띄웁니다.
-// 로고가 검은 글씨라 어두운 장면에서도 보이도록 흰 바탕 위에 올립니다.
+// 화면 오른쪽 위에 사주천궁 로고를 띄웁니다. (바탕 없이 로고만)
 // 로고 출처: 사주천궁 홈페이지 (m.46saju.com) 상단 로고
-export const CornerLogo: React.FC<Props> = ({ from, width = 230, margin = 28 }) => {
+export const CornerLogo: React.FC<Props> = ({ from, width = 300, margin = 32 }) => {
   const frame = useCurrentFrame();
   if (frame < from) return null;
   const opacity = interpolate(frame, [from, from + 12], [0, 1], { extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
-      <div
+      <Img
+        src={staticFile("images/sajucheongung-logo.png")}
         style={{
           position: "absolute",
           top: margin,
           right: margin,
-          padding: "12px 18px",
-          borderRadius: 16,
-          backgroundColor: "rgba(255,255,255,0.92)",
-          boxShadow: "0 4px 16px rgba(0,0,0,0.18)",
+          width,
+          height: "auto",
           opacity,
-          display: "flex",
+          // 검은 글씨가 어두운 장면에서도 읽히도록 글씨 둘레에만 얇은 흰 빛을 두릅니다.
+          filter: "drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px rgba(255,255,255,0.85))",
         }}
-      >
-        <Img src={staticFile("images/sajucheongung-logo.png")} style={{ width, height: "auto" }} />
-      </div>
+      />
     </AbsoluteFill>
   );
 };
