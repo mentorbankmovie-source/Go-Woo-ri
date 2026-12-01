@@ -1,5 +1,6 @@
 import { Composition } from "remotion";
 import { Main, mainDefaultProps, MAIN_DURATION } from "./compositions/Main/Main";
+import { SajuAd, SAJU_DURATION, SAJU_FPS } from "./compositions/SajuAd/SajuAd";
 import { Shorts, shortsDefaultProps, SHORTS_DURATION } from "./compositions/Shorts/Shorts";
 
 export const FPS = 30;
@@ -27,6 +28,26 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={shortsDefaultProps}
+      />
+      {/* 사주천궁 광고 + 엔딩 — 가로형 */}
+      <Composition
+        id="SajuAd"
+        component={SajuAd}
+        durationInFrames={SAJU_DURATION}
+        fps={SAJU_FPS}
+        width={1920}
+        height={1080}
+        defaultProps={{ orientation: "landscape" as const }}
+      />
+      {/* 사주천궁 광고 + 엔딩 — 세로형 (쇼츠/릴스) */}
+      <Composition
+        id="SajuAdVertical"
+        component={SajuAd}
+        durationInFrames={SAJU_DURATION}
+        fps={SAJU_FPS}
+        width={1080}
+        height={1920}
+        defaultProps={{ orientation: "portrait" as const }}
       />
     </>
   );

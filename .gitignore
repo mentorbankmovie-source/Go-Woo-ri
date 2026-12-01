@@ -4,3 +4,6 @@ dist/
 .DS_Store
 *.log
 .env
+
+# 원본 영상 소스 (용량이 커서 git에서 제외)
+public/videos/*.mp4

@@ -25,6 +25,22 @@ props를 바꿔서 렌더링할 수도 있습니다.
 npx remotion render Shorts out/my.mp4 --props='{"headline":"새 제목","caption":"설명","accent":"#22c55e"}'
 ```
 
+## 사주천궁 광고 (SajuAd)
+
+본편 광고(가로 30초)가 끝나면 0.5초 크로스페이드로 엔딩(약 18초)이 이어지는 47.5초 영상입니다.
+
+| Composition | 해상도 | 렌더링 명령 |
+| --- | --- | --- |
+| `SajuAd` | 1920×1080 가로 | `npx remotion render SajuAd out/saju-ad.mp4` |
+| `SajuAdVertical` | 1080×1920 세로 | `npx remotion render SajuAdVertical out/saju-ad-vertical.mp4` |
+
+원본 영상은 git에 포함하지 않으므로 아래 이름으로 `public/videos/`에 넣어야 합니다.
+
+- `saju-main.mp4` — 본편 광고 (1280×720)
+- `saju-ending-source.mp4` — 엔딩이 들어 있는 세로 영상 (720×1280). 26.96초부터 끝까지만 사용합니다.
+
+엔딩 시작 지점과 크로스페이드 길이는 `src/compositions/SajuAd/SajuAd.tsx` 위쪽의 상수에서 바꿀 수 있습니다.
+
 ## 폴더 구조
 
 ```
