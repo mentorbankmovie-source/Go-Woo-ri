@@ -63,6 +63,8 @@ npx remotion render Shorts out/my.mp4 --props='{"headline":"새 제목","caption
 - 렌더링: `npx remotion render SajuAdV2 out/saju-ad-v2.mp4`
 - 본편 원본 `public/videos/saju-main-v2.mp4`의 소리는 끄고, Seed Audio 1.5로 입 모양에 맞춰 새로 생성한 대사 `public/audio/saju-v2-dialogue.wav`를 씁니다.
 - 대사 생성 프롬프트: `docs/prompts/saju-v2-dialogue.txt`
+- 영상에 쓰는 본편은 `public/videos/saju-main-v2-clean.mp4`입니다. 원본 끝부분에 새겨진 "사주천궁에서 상담받아 보세요" 글자를 `scripts/remove-burned-text.py`로 지운 것이고, 그 자리에 `SajuAdV2.tsx`의 `CTA_TEXT` 문구를 다시 올립니다.
+- 10초부터 오른쪽 위에 로고가 표시됩니다 (`src/components/CornerLogo.tsx`).
 
 ## 폴더 구조
 
