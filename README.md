@@ -56,6 +56,14 @@ npx remotion render Shorts out/my.mp4 --props='{"headline":"새 제목","caption
 
 엔딩 원본·시작 지점(`ENDINGS`)과 크로스페이드 길이는 `src/compositions/SajuAd/SajuAd.tsx` 위쪽의 상수에서 바꿀 수 있습니다.
 
+## 사주천궁 광고 v2 (SajuAdV2)
+
+20초 본편 + 클로징 안내카드(15초, 내레이션) = 34.7초, 1920×1080, 25fps.
+
+- 렌더링: `npx remotion render SajuAdV2 out/saju-ad-v2.mp4`
+- 본편 원본 `public/videos/saju-main-v2.mp4`의 소리는 끄고, Seed Audio 1.5로 입 모양에 맞춰 새로 생성한 대사 `public/audio/saju-v2-dialogue.wav`를 씁니다.
+- 대사 생성 프롬프트: `docs/prompts/saju-v2-dialogue.txt`
+
 ## 폴더 구조
 
 ```
