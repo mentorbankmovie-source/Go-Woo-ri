@@ -1,6 +1,6 @@
 import { Composition } from "remotion";
 import { Main, mainDefaultProps, MAIN_DURATION } from "./compositions/Main/Main";
-import { SajuAd, SAJU_DURATION, SAJU_FPS } from "./compositions/SajuAd/SajuAd";
+import { SajuAd, sajuDuration, SAJU_FPS } from "./compositions/SajuAd/SajuAd";
 import { Shorts, shortsDefaultProps, SHORTS_DURATION } from "./compositions/Shorts/Shorts";
 
 export const FPS = 30;
@@ -33,7 +33,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="SajuAd"
         component={SajuAd}
-        durationInFrames={SAJU_DURATION}
+        durationInFrames={sajuDuration("landscape")}
         fps={SAJU_FPS}
         width={1920}
         height={1080}
@@ -43,7 +43,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="SajuAdVertical"
         component={SajuAd}
-        durationInFrames={SAJU_DURATION}
+        durationInFrames={sajuDuration("portrait")}
         fps={SAJU_FPS}
         width={1080}
         height={1920}

@@ -27,7 +27,8 @@ npx remotion render Shorts out/my.mp4 --props='{"headline":"새 제목","caption
 
 ## 사주천궁 광고 (SajuAd)
 
-본편 광고(가로 30초)가 끝나면 0.5초 크로스페이드로 엔딩(약 18초)이 이어지는 47.5초 영상입니다.
+본편 광고(가로 30초)가 끝나면 0.5초 크로스페이드로 엔딩이 이어집니다.
+가로형은 가로 안내카드(15초, 총 44.5초), 세로형은 세로 엔딩(로고+안내카드 약 18초, 총 47.5초)을 씁니다.
 
 | Composition | 해상도 | 렌더링 명령 |
 | --- | --- | --- |
@@ -37,7 +38,8 @@ npx remotion render Shorts out/my.mp4 --props='{"headline":"새 제목","caption
 원본 영상은 git에 포함하지 않으므로 아래 이름으로 `public/videos/`에 넣어야 합니다.
 
 - `saju-main.mp4` — 본편 광고 (1280×720)
-- `saju-ending-source.mp4` — 엔딩이 들어 있는 세로 영상 (720×1280). 26.96초부터 끝까지만 사용합니다.
+- `saju-ending-landscape-source.mp4` — 가로 안내카드가 들어 있는 영상 (1920×1080). 17.29초부터 끝까지 사용 (가로형 엔딩)
+- `saju-ending-source.mp4` — 세로 엔딩이 들어 있는 영상 (720×1280). 26.96초부터 끝까지 사용 (세로형 엔딩)
 
 ### 자막
 
@@ -46,7 +48,7 @@ npx remotion render Shorts out/my.mp4 --props='{"headline":"새 제목","caption
 - SRT 파일 내보내기 (유튜브 등에 따로 올릴 때): `npm run srt` → `out/saju-ad.srt`
 - 자막 폰트는 `public/fonts/NotoSansKR-Bold.ttf`(SIL Open Font License)를 사용합니다.
 
-엔딩 시작 지점과 크로스페이드 길이는 `src/compositions/SajuAd/SajuAd.tsx` 위쪽의 상수에서 바꿀 수 있습니다.
+엔딩 원본·시작 지점(`ENDINGS`)과 크로스페이드 길이는 `src/compositions/SajuAd/SajuAd.tsx` 위쪽의 상수에서 바꿀 수 있습니다.
 
 ## 폴더 구조
 
