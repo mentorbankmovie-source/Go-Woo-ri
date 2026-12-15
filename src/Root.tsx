@@ -2,6 +2,7 @@ import { Composition } from "remotion";
 import { Main, mainDefaultProps, MAIN_DURATION } from "./compositions/Main/Main";
 import { SajuAd, sajuDuration, SAJU_FPS } from "./compositions/SajuAd/SajuAd";
 import { SajuAdV2, SAJU_V2_DURATION, SAJU_V2_FPS } from "./compositions/SajuAd/SajuAdV2";
+import { SajuBrandAd, BRAND_AD_DURATION, BRAND_AD_FPS } from "./compositions/SajuBrandAd/SajuBrandAd";
 import { Shorts, shortsDefaultProps, SHORTS_DURATION } from "./compositions/Shorts/Shorts";
 
 export const FPS = 30;
@@ -58,6 +59,15 @@ export const RemotionRoot: React.FC = () => {
         fps={SAJU_V2_FPS}
         width={1920}
         height={1080}
+      />
+      {/* 사주천궁 브랜드 광고 — 세로형 원본 해상도, 상담사 첫 대사 교체본 */}
+      <Composition
+        id="SajuBrandAd"
+        component={SajuBrandAd}
+        durationInFrames={BRAND_AD_DURATION}
+        fps={BRAND_AD_FPS}
+        width={406}
+        height={720}
       />
     </>
   );
