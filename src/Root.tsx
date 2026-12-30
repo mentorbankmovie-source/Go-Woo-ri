@@ -59,6 +59,17 @@ export const RemotionRoot: React.FC = () => {
         fps={SAJU_V2_FPS}
         width={1920}
         height={1080}
+        defaultProps={{ dialogue: "audio/saju-v2-dialogue.wav" }}
+      />
+      {/* v3: 8초대 대사를 "사람향이 나는 전화상담 알고 있는데"로 바꾼 버전 */}
+      <Composition
+        id="SajuAdV3"
+        component={SajuAdV2}
+        durationInFrames={SAJU_V2_DURATION}
+        fps={SAJU_V2_FPS}
+        width={1920}
+        height={1080}
+        defaultProps={{ dialogue: "audio/saju-v3-dialogue.wav" }}
       />
       {/* 사주천궁 브랜드 광고 — 세로형 원본 해상도, 상담사 첫 대사 교체본 */}
       <Composition

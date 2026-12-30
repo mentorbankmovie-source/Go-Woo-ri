@@ -66,6 +66,14 @@ npx remotion render Shorts out/my.mp4 --props='{"headline":"새 제목","caption
 - 영상에 쓰는 본편은 `public/videos/saju-main-v2-clean.mp4`입니다. 원본 끝부분에 새겨진 "사주천궁에서 상담받아 보세요" 글자를 `scripts/remove-burned-text.py`로 지운 것이고, 그 자리에 `SajuAdV2.tsx`의 `CTA_TEXT` 문구를 다시 올립니다.
 - 10초부터 오른쪽 위에 로고가 표시됩니다 (`src/components/CornerLogo.tsx`).
 
+### v3 (SajuAdV3)
+
+v2와 같은 영상에서 8초대 대사만 "사람향이 나는 전화상담 알고 있는데"로 바꾼 버전입니다.
+
+- 렌더링: `npx remotion render SajuAdV3 out/saju-ad-v3.mp4`
+- 대사 트랙: `public/audio/saju-v3-dialogue.wav` (v2 트랙의 8.15~12.7초만 새 음성으로 교체)
+- 새 대사는 Seed Audio 1.5에 그 구간의 소리 없는 영상과 같은 인물의 기존 대사를 참고로 넣어 만들었습니다. 프롬프트: `docs/prompts/saju-v3-line3.txt`
+
 ## 사주천궁 브랜드 광고 (SajuBrandAd)
 
 세로 406×720, 24fps, 74.6초. 원본의 38~41초 상담사 대사 "여보세요~ 이 시간까지 안 잤어요?"를 "안녕하세요. 266번 보현입니다."로 바꾼 버전입니다.
