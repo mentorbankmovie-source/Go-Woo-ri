@@ -72,6 +72,7 @@ v2와 같은 영상에서 8초대 대사만 "사람향이 나는 전화상담 �
 
 - 렌더링: `npx remotion render SajuAdV3 out/saju-ad-v3.mp4`
 - 대사 트랙: `public/audio/saju-v3-dialogue.wav` (v2 트랙의 8.15~12.7초만 새 음성으로 교체)
+- 본편 영상: `public/videos/saju-main-v3-clean.mp4` — 8.0~12.5초 장면을 새 대사에 입 모양을 맞춘 장면으로 바꾼 것. Higgsfield Intone(`higgsfield generate create intone --video 장면.mp4 --audio-references 새대사.wav --resolution 1080p`, 80크레딧)으로 만든 `saju-v3-lipsync-shot.mp4`를 `scripts/insert-lipsync-shot.sh`로 끼워 넣습니다.
 - 새 대사는 Seed Audio 1.5에 그 구간의 소리 없는 영상과 같은 인물의 기존 대사를 참고로 넣어 만들었습니다. 프롬프트: `docs/prompts/saju-v3-line3.txt`
 
 ## 사주천궁 브랜드 광고 (SajuBrandAd)

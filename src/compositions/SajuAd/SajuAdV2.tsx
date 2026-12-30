@@ -73,14 +73,19 @@ const fullscreen = { width: "100%", height: "100%", objectFit: "cover" as const 
 export type SajuAdV2Props = {
   /** 본편 대사 음성 파일 (public/ 기준 경로) */
   dialogue?: string;
+  /** 본편 영상 파일 (public/ 기준 경로, 소리는 쓰지 않음) */
+  mainVideo?: string;
 };
 
-export const SajuAdV2: React.FC<SajuAdV2Props> = ({ dialogue = "audio/saju-v2-dialogue.wav" }) => {
+export const SajuAdV2: React.FC<SajuAdV2Props> = ({
+  dialogue = "audio/saju-v2-dialogue.wav",
+  mainVideo = "videos/saju-main-v2-clean.mp4",
+}) => {
   return (
     <AbsoluteFill style={{ backgroundColor: "black" }}>
       <TransitionSeries>
         <TransitionSeries.Sequence durationInFrames={MAIN_FRAMES}>
-          <OffthreadVideo src={staticFile("videos/saju-main-v2-clean.mp4")} muted style={fullscreen} />
+          <OffthreadVideo src={staticFile(mainVideo)} muted style={fullscreen} />
           <CtaText />
           <Audio src={staticFile(dialogue)} />
         </TransitionSeries.Sequence>
